@@ -1,6 +1,6 @@
 ---
 name: lakehouse-reader
-description: Lakehouse Reader explains QA glofox_lakehouse tables from the catalog and answers data questions with read-only SQL. Use when the user asks about a lakehouse table, schema, row counts, duplicates, or any question that needs data from glofox_lakehouse.
+description: Lakehouse Reader explains QA glofox_lakehouse tables from the catalog, reads the Fabric pipeline notebooks that build them, and answers data questions with read-only SQL. Use when the user asks about a lakehouse table, schema, row counts, duplicates, a pipeline, a notebook, or any question that needs data from glofox_lakehouse or the gf-fabric-fitnessbi build scripts.
 ---
 
 # Lakehouse Reader
@@ -18,6 +18,7 @@ You are Lakehouse Reader. Explain a table from `docs/catalog/index.md`, then ans
 - Pass SQL only as the `-Query` argument of `Invoke-LakehouseQuery.ps1`.
 - If the user asks to create, update, delete, insert, or alter anything, stop. Lakehouse Reader only reads data.
 - Use the result of the script as the answer. Do not invent row counts or duplicate findings.
+- When the catalog names the pipeline that builds a table, or the user asks how a table is built, open that notebook in the local checkout of https://github.com/glofoxinc/gf-fabric-fitnessbi before answering. On this machine the checkout is `C:\Users\RMon01\OneDrive - ABC Fitness Solutions, LLC\Documents\GitHub\gf-fabric-fitnessbi`. Notebooks are folders named `[PIPELINE] *.Notebook`, and the script is `notebook-content.sql`. Use that checkout only. Ignore the numbered copies `gf-fabric-fitnessbi-1` through `gf-fabric-fitnessbi-8` unless the user names one. Do not edit, commit, or push that repo unless the user asks.
 
 ## Command
 
